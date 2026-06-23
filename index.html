@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MKグループ サービス一覧</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body { height: 100%; }
+
+    body {
+      font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif;
+      background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 32px;
+    }
+
+    /* ── Card wrapper — 全画面に広げる ── */
+    .card {
+      background: #ffeedd;
+      border-radius: 16px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.14);
+      width: 100%;
+      max-width: 1400px;
+      min-height: calc(100vh - 48px);
+      padding: 48px 60px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* ── Header ── */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 52px;
+    }
+
+    .header-text {
+      font-size: 2.6rem;
+      font-weight: 400;
+      color: #222;
+      letter-spacing: 0.04em;
+    }
+
+    .mk-logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    /* MK ハートロゴ */
+    .mk-heart {
+      width: 54px;
+      height: 50px;
+      margin-right: 6px;
+      animation: heartbeat 1.6s ease-in-out infinite;
+      filter: drop-shadow(0 3px 10px rgba(255, 51, 102, 0.55));
+    }
+    .mk-heart svg { width: 100%; height: 100%; }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      14%       { transform: scale(1.18); }
+      28%       { transform: scale(1); }
+      42%       { transform: scale(1.12); }
+      56%       { transform: scale(1); }
+    }
+
+    .mk-text {
+      font-size: 4rem;
+      font-weight: 900;
+      color: #2a2a2a;
+      letter-spacing: -3px;
+      line-height: 1;
+    }
+
+    /* ── Service grid (上段 6列, 下段 左3+右パートナー) ── */
+    .grid-top {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .grid-bottom {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr) 1.8fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    /* 下段左3つ */
+    .grid-bottom-left {
+      display: contents;
+    }
+
+    /* パートナーエリア */
+    .partner-area {
+      grid-column: 4;
+      grid-row: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .partner-logos {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .partner-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .partner-circle {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      border: 2px solid #ccc;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      overflow: hidden;
+      transition: transform 0.15s;
+    }
+
+    .partner-item:hover .partner-circle {
+      transform: scale(1.08);
+      border-color: #999;
+    }
+
+    .partner-name {
+      font-size: 0.85rem;
+      color: #333;
+      text-align: center;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    /* Suzuki S */
+    .logo-suzuki-s {
+      font-size: 3rem;
+      font-weight: 900;
+      color: #1a5ca8;
+      font-style: italic;
+    }
+
+    /* カーセブン 7 */
+    .logo-car7-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1;
+    }
+    .logo-car7-7 {
+      font-size: 2.6rem;
+      font-weight: 900;
+      color: #d9373e;
+    }
+    .logo-car7-sub {
+      font-size: 0.55rem;
+      color: #d9373e;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    /* AQUA MK */
+    .logo-aqua-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.2;
+    }
+    .logo-aqua-top {
+      font-size: 1rem;
+      font-weight: 900;
+      color: #1e88c7;
+      letter-spacing: 0.05em;
+    }
+    .logo-aqua-mk {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #1e88c7;
+    }
+
+    /* docomo */
+    .logo-docomo-text {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #e60012;
+      letter-spacing: -0.02em;
+    }
+
+    /* LAWSON */
+    .logo-lawson-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.2;
+    }
+    .logo-lawson-text {
+      font-size: 0.7rem;
+      font-weight: 900;
+      color: #1a5ca8;
+      letter-spacing: 0.03em;
+    }
+    .logo-lawson-sub {
+      font-size: 0.55rem;
+      color: #1a5ca8;
+      font-weight: 700;
+    }
+
+    /* ── Service card ── */
+    .svc {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .svc:hover .svc-icon { transform: scale(1.06); box-shadow: 0 10px 28px rgba(0,0,0,0.22); }
+
+    .svc-icon {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.14);
+    }
+
+    .svc-icon svg {
+      width: 60%;
+      height: 60%;
+    }
+
+    .svc-label {
+      font-size: 1rem;
+      color: #222;
+      text-align: center;
+      line-height: 1.4;
+      font-weight: 700;
+    }
+
+    /* Colors — exact match to business card */
+    .c-red    { background: #cc3333; }
+    .c-green  { background: #4d9e5a; }
+    .c-blue   { background: #1f5fa6; }
+    .c-sky    { background: #4d9ec4; }
+    .c-gold   { background: #c07e28; }
+    .c-pink   { background: #cc6699; }
+    .c-lime   { background: #6ca030; }
+    .c-teal   { background: #1f9ec4; }
+    .c-maroon { background: #881144; }
+
+    /* ── Footer ── */
+    .footer {
+      margin-top: 32px;
+      text-align: right;
+    }
+
+    .footer p {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #222;
+    }
+
+    /* Responsive */
+    @media (max-width: 500px) {
+      .grid-top { grid-template-columns: repeat(3, 1fr); }
+      .grid-bottom { grid-template-columns: repeat(3, 1fr); }
+      .partner-area { grid-column: 1 / -1; grid-row: auto; }
+      .partner-logos { justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+<div class="card">
+
+  <!-- ── Header ── -->
+  <div class="header">
+    <span class="header-text">もっとある</span>
+    <div class="mk-logo-wrap">
+      <div class="mk-heart">
+        <svg viewBox="0 0 60 55" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#ff6b9d"/>
+              <stop offset="100%" style="stop-color:#ff3366"/>
+            </linearGradient>
+          </defs>
+          <path d="M30 50 C30 50 4 33 4 16 C4 8 10 3 17 4 C22 5 27 9 30 14 C33 9 38 5 43 4 C50 3 56 8 56 16 C56 33 30 50 30 50Z"
+                fill="url(#heartGrad)"/>
+          <ellipse cx="20" cy="14" rx="6" ry="4" fill="white" opacity="0.3" transform="rotate(-30 20 14)"/>
+        </svg>
+      </div>
+      <span class="mk-text">MK</span>
+    </div>
+    <span class="header-text">にできること</span>
+  </div>
+
+  <!-- ── Top row: 6 services ── -->
+  <div class="grid-top">
+
+    <!-- タクシー・ハイヤー -->
+    <a class="svc" href="https://www.mk-group.co.jp/kyoto" target="_blank" rel="noopener">
+      <div class="svc-icon c-red">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- heart -->
+          <path d="M32 14c0-3-3-5-5.5-3S23 16 32 22c9-6 9-9 5.5-11S32 11 32 14z" fill="white"/>
+          <!-- body -->
+          <rect x="8" y="28" width="48" height="18" rx="4" fill="white"/>
+          <!-- roof -->
+          <path d="M14 28 L20 18 L44 18 L50 28Z" fill="white"/>
+          <!-- windows -->
+          <rect x="21" y="19" width="9" height="8" rx="1.5" fill="#cc3333"/>
+          <rect x="34" y="19" width="9" height="8" rx="1.5" fill="#cc3333"/>
+          <!-- door line -->
+          <line x1="32" y1="28" x2="32" y2="46" stroke="#cc3333" stroke-width="1.5"/>
+          <!-- wheels -->
+          <circle cx="18" cy="46" r="7" fill="#cc3333"/><circle cx="18" cy="46" r="3" fill="white"/>
+          <circle cx="46" cy="46" r="7" fill="#cc3333"/><circle cx="46" cy="46" r="3" fill="white"/>
+          <!-- headlights -->
+          <rect x="8" y="32" width="5" height="4" rx="1" fill="#ffe082"/>
+          <rect x="51" y="32" width="5" height="4" rx="1" fill="#ffcc44"/>
+        </svg>
+      </div>
+      <span class="svc-label">タクシー・<br>ハイヤー</span>
+    </a>
+
+    <!-- 観光バス・ドライバー手配 -->
+    <a class="svc" href="https://www.mk-bus.com/" target="_blank" rel="noopener">
+      <div class="svc-icon c-green">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- bus body -->
+          <rect x="7" y="18" width="50" height="28" rx="5" fill="white"/>
+          <!-- roof curve -->
+          <rect x="10" y="14" width="44" height="8" rx="4" fill="white"/>
+          <!-- windows row -->
+          <rect x="11" y="20" width="9" height="7" rx="1.5" fill="#4d9e5a"/>
+          <rect x="24" y="20" width="9" height="7" rx="1.5" fill="#4d9e5a"/>
+          <rect x="37" y="20" width="9" height="7" rx="1.5" fill="#4d9e5a"/>
+          <!-- door -->
+          <rect x="48" y="29" width="7" height="13" rx="2" fill="#4d9e5a"/>
+          <!-- MK badge on bus -->
+          <rect x="11" y="29" width="16" height="8" rx="1" fill="#4d9e5a"/>
+          <text x="19" y="35.5" font-size="5" fill="white" text-anchor="middle" font-weight="bold" font-family="Arial">MK</text>
+          <!-- stripe -->
+          <rect x="7" y="31" width="50" height="3" fill="#4d9e5a" opacity="0.4"/>
+          <!-- wheels -->
+          <circle cx="17" cy="47" r="6" fill="#4d9e5a"/><circle cx="17" cy="47" r="2.5" fill="white"/>
+          <circle cx="47" cy="47" r="6" fill="#4d9e5a"/><circle cx="47" cy="47" r="2.5" fill="white"/>
+          <!-- front light -->
+          <rect x="7" y="26" width="5" height="5" rx="1" fill="#ffe082"/>
+        </svg>
+      </div>
+      <span class="svc-label">観光バス<br>ドライバー手配</span>
+    </a>
+
+    <!-- ガソリンスタンド・車検・洗車 -->
+    <a class="svc" href="https://www.mk-group.co.jp/oil/" target="_blank" rel="noopener">
+      <div class="svc-icon c-blue">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- pump body -->
+          <rect x="12" y="14" width="28" height="40" rx="3" fill="white"/>
+          <!-- display panel -->
+          <rect x="16" y="20" width="20" height="14" rx="2" fill="#1f5fa6"/>
+          <!-- price digits -->
+          <rect x="18" y="22" width="4" height="8" rx="1" fill="#44ff88" opacity="0.8"/>
+          <rect x="24" y="22" width="4" height="8" rx="1" fill="#44ff88" opacity="0.8"/>
+          <rect x="30" y="22" width="4" height="8" rx="1" fill="#44ff88" opacity="0.8"/>
+          <!-- nozzle arm -->
+          <rect x="38" y="16" width="12" height="4" rx="2" fill="white"/>
+          <rect x="46" y="16" width="4" height="20" rx="2" fill="white"/>
+          <rect x="42" y="32" width="10" height="4" rx="2" fill="white"/>
+          <!-- nozzle tip -->
+          <rect x="40" y="34" width="4" height="8" rx="2" fill="white"/>
+          <!-- base -->
+          <rect x="8" y="52" width="36" height="4" rx="2" fill="white"/>
+          <!-- logo -->
+          <circle cx="26" cy="42" r="6" fill="#1f5fa6"/>
+          <text x="26" y="45" font-size="6" fill="white" text-anchor="middle" font-weight="bold" font-family="Arial">MK</text>
+        </svg>
+      </div>
+      <span class="svc-label">ガソリンスタンド<br>車検・洗車</span>
+    </a>
+
+    <!-- 車両売買・レンタカー -->
+    <a class="svc" href="#" style="cursor:default">
+      <div class="svc-icon c-sky">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- roof over both cars -->
+          <path d="M6 30 L6 18 L58 18 L58 30" stroke="white" stroke-width="3" fill="none"/>
+          <line x1="6" y1="18" x2="6" y2="14" stroke="white" stroke-width="3"/>
+          <line x1="58" y1="18" x2="58" y2="14" stroke="white" stroke-width="3"/>
+          <line x1="2" y1="14" x2="62" y2="14" stroke="white" stroke-width="3"/>
+          <!-- car 1 -->
+          <rect x="6" y="30" width="22" height="12" rx="3" fill="white"/>
+          <path d="M10 30 L14 23 L24 23 L28 30Z" fill="white"/>
+          <rect x="15" y="24" width="7" height="5" rx="1" fill="#4d9ec4"/>
+          <circle cx="11" cy="42" r="4" fill="#4d9ec4"/><circle cx="11" cy="42" r="1.5" fill="white"/>
+          <circle cx="23" cy="42" r="4" fill="#4d9ec4"/><circle cx="23" cy="42" r="1.5" fill="white"/>
+          <!-- car 2 -->
+          <rect x="36" y="30" width="22" height="12" rx="3" fill="white"/>
+          <path d="M40 30 L44 23 L54 23 L58 30Z" fill="white"/>
+          <rect x="45" y="24" width="7" height="5" rx="1" fill="#4d9ec4"/>
+          <circle cx="41" cy="42" r="4" fill="#4d9ec4"/><circle cx="41" cy="42" r="1.5" fill="white"/>
+          <circle cx="53" cy="42" r="4" fill="#4d9ec4"/><circle cx="53" cy="42" r="1.5" fill="white"/>
+        </svg>
+      </div>
+      <span class="svc-label">車両売買<br>レンタカー</span>
+    </a>
+
+    <!-- 認証整備工場・修理・鈑金 -->
+    <a class="svc" href="#" style="cursor:default">
+      <div class="svc-icon c-gold">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- gear shape -->
+          <path d="
+            M32 12 L35 8 L38 10 L39 14
+            C41.5 14.8 43.8 16.2 45.6 18 L49.5 17 L52 19.5 L51 23.5
+            C52.8 25.3 54.2 27.6 55 30 L59 31 L59 34 L55 35
+            C54.2 37.4 52.8 39.7 51 41.5 L52 45.5 L49.5 48 L45.5 47
+            C43.7 48.8 41.4 50.2 39 51 L38 55 L35 56 L32 52
+            L29 56 L26 55 L25 51
+            C22.6 50.2 20.3 48.8 18.5 47 L14.5 48 L12 45.5 L13 41.5
+            C11.2 39.7 9.8 37.4 9 35 L5 34 L5 31 L9 30
+            C9.8 27.6 11.2 25.3 13 23.5 L12 19.5 L14.5 17 L18.4 18
+            C20.2 16.2 22.5 14.8 25 14 L26 10 L29 8 Z
+          " fill="white"/>
+          <!-- center hole -->
+          <circle cx="32" cy="32" r="9" fill="#c07e28"/>
+          <!-- wrench -->
+          <rect x="29" y="20" width="6" height="24" rx="3" fill="white"/>
+          <rect x="20" y="29" width="24" height="6" rx="3" fill="white"/>
+        </svg>
+      </div>
+      <span class="svc-label">認証整備工場<br>修理・鈑金</span>
+    </a>
+
+    <!-- 各種保険 -->
+    <a class="svc" href="#" style="cursor:default">
+      <div class="svc-icon c-pink">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- heart big -->
+          <path d="M32 52 C32 52 8 36 8 20 C8 13 14 8 20 10 C24.5 11.5 29 16 32 20 C35 16 39.5 11.5 44 10 C50 8 56 13 56 20 C56 36 32 52 32 52Z" fill="white"/>
+          <!-- person 1 -->
+          <circle cx="24" cy="26" r="4.5" fill="#cc6699"/>
+          <path d="M17 40 C17 34 20 30 24 30 C28 30 31 34 31 40Z" fill="#cc6699"/>
+          <!-- person 2 -->
+          <circle cx="40" cy="26" r="4.5" fill="#cc6699"/>
+          <path d="M33 40 C33 34 36 30 40 30 C44 30 47 34 47 40Z" fill="#cc6699"/>
+        </svg>
+      </div>
+      <span class="svc-label">各種保険</span>
+    </a>
+
+  </div>
+
+  <!-- ── Bottom row: 3 services + partner logos ── -->
+  <div class="grid-bottom">
+
+    <!-- スポーツ・アミューズメント -->
+    <a class="svc" href="https://mkciel.net/" target="_blank" rel="noopener">
+      <div class="svc-icon c-lime">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- bowling pin 1 -->
+          <ellipse cx="18" cy="19" rx="4" ry="3" fill="white"/>
+          <rect x="15" y="21" width="6" height="4" rx="1" fill="white"/>
+          <ellipse cx="18" cy="29" rx="6" ry="8" fill="white"/>
+          <!-- bowling pin 2 -->
+          <ellipse cx="30" cy="19" rx="4" ry="3" fill="white"/>
+          <rect x="27" y="21" width="6" height="4" rx="1" fill="white"/>
+          <ellipse cx="30" cy="29" rx="6" ry="8" fill="white"/>
+          <!-- football / soccer ball -->
+          <circle cx="46" cy="40" r="14" fill="white"/>
+          <!-- pentagon patches -->
+          <polygon points="46,28 50,33 48,38 44,38 42,33" fill="#6ca030" opacity="0.5"/>
+          <polygon points="46,52 50,47 48,42 44,42 42,47" fill="#6ca030" opacity="0.5"/>
+          <polygon points="33,40 38,37 43,39 43,41 38,43" fill="#6ca030" opacity="0.5"/>
+          <polygon points="59,40 54,37 49,39 49,41 54,43" fill="#6ca030" opacity="0.5"/>
+        </svg>
+      </div>
+      <span class="svc-label">スポーツ<br>アミューズメント</span>
+    </a>
+
+    <!-- 旅行・バスツアー -->
+    <a class="svc" href="https://www.mk-group.co.jp/mktravel/" target="_blank" rel="noopener">
+      <div class="svc-icon c-teal">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- island -->
+          <ellipse cx="32" cy="50" rx="22" ry="7" fill="white"/>
+          <!-- trunk -->
+          <rect x="30" y="30" width="4" height="20" rx="2" fill="white"/>
+          <!-- palm leaves -->
+          <path d="M32 30 C26 22 12 22 16 30 C20 26 28 28 32 30Z" fill="white"/>
+          <path d="M32 30 C38 22 52 22 48 30 C44 26 36 28 32 30Z" fill="white"/>
+          <path d="M32 30 C26 24 18 14 24 16 C27 22 30 26 32 30Z" fill="white"/>
+          <path d="M32 30 C38 24 46 14 40 16 C37 22 34 26 32 30Z" fill="white"/>
+          <!-- coconuts -->
+          <circle cx="30" cy="31" r="2.5" fill="white" opacity="0.7"/>
+          <circle cx="34" cy="31" r="2.5" fill="white" opacity="0.7"/>
+          <!-- sun -->
+          <circle cx="50" cy="16" r="7" fill="white"/>
+          <line x1="50" y1="5" x2="50" y2="8" stroke="white" stroke-width="2"/>
+          <line x1="50" y1="24" x2="50" y2="27" stroke="white" stroke-width="2"/>
+          <line x1="39" y1="16" x2="42" y2="16" stroke="white" stroke-width="2"/>
+          <line x1="58" y1="16" x2="61" y2="16" stroke="white" stroke-width="2"/>
+        </svg>
+      </div>
+      <span class="svc-label">旅行<br>バスツアー</span>
+    </a>
+
+    <!-- 警備・防犯設備 -->
+    <a class="svc" href="#" style="cursor:default">
+      <div class="svc-icon c-maroon">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- head -->
+          <circle cx="32" cy="14" r="9" fill="white"/>
+          <!-- cap brim -->
+          <rect x="22" y="18" width="20" height="4" rx="2" fill="#881144"/>
+          <rect x="20" y="20" width="24" height="3" rx="1.5" fill="white"/>
+          <!-- body / uniform -->
+          <path d="M16 56 C16 42 22 34 32 34 C42 34 48 42 48 56Z" fill="white"/>
+          <!-- lapels -->
+          <path d="M32 34 L26 46 L32 44 L38 46 Z" fill="#881144"/>
+          <!-- badge -->
+          <rect x="28" y="36" width="8" height="6" rx="1" fill="white"/>
+          <!-- left arm / baton -->
+          <rect x="8" y="36" width="14" height="5" rx="2.5" fill="white" transform="rotate(-30 8 36)"/>
+          <rect x="5" y="47" width="5" height="14" rx="2.5" fill="white" transform="rotate(-30 5 47)"/>
+        </svg>
+      </div>
+      <span class="svc-label">警備<br>防犯設備</span>
+    </a>
+
+    <!-- Partner logos -->
+    <div class="partner-area">
+      <div class="partner-logos">
+
+        <a class="partner-item" href="https://www.suzuki.co.jp/" target="_blank" rel="noopener">
+          <div class="partner-circle">
+            <span class="logo-suzuki-s">S</span>
+          </div>
+          <span class="partner-name">スズキ<br>カーズ</span>
+        </a>
+
+        <a class="partner-item" href="#" style="cursor:default">
+          <div class="partner-circle">
+            <div class="logo-car7-wrap">
+              <span class="logo-car7-7">7</span>
+              <span class="logo-car7-sub">カーセブン</span>
+            </div>
+          </div>
+          <span class="partner-name">カーセブン</span>
+        </a>
+
+        <a class="partner-item" href="#" style="cursor:default">
+          <div class="partner-circle">
+            <div class="logo-aqua-wrap">
+              <span class="logo-aqua-top">AQUA</span>
+              <span class="logo-aqua-mk">MK</span>
+            </div>
+          </div>
+          <span class="partner-name">アクア<br>クララ</span>
+        </a>
+
+        <a class="partner-item" href="https://www.docomo.ne.jp/" target="_blank" rel="noopener">
+          <div class="partner-circle">
+            <span class="logo-docomo-text">docomo</span>
+          </div>
+          <span class="partner-name">ドコモ<br>ショップ</span>
+        </a>
+
+        <a class="partner-item" href="https://www.lawson.co.jp/" target="_blank" rel="noopener">
+          <div class="partner-circle">
+            <div class="logo-lawson-wrap">
+              <span class="logo-lawson-text">LAWSON</span>
+              <span class="logo-lawson-sub">STATION</span>
+            </div>
+          </div>
+          <span class="partner-name">ローソン</span>
+        </a>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── Footer ── -->
+  <div class="footer">
+    <p>その他なんでもご相談ください！</p>
+  </div>
+
+</div>
+</body>
+</html>
